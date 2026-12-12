@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dark_background"
+    android:fillViewport="true"
+    tools:context=".AdminFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Admin Panel"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="@color/neon_green"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Add Workout Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add New Workout"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etAdminWorkoutName"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@color/card_background"
+            android:textColor="@color/white"
+            android:textColorHint="@color/text_gray"
+            android:hint="Workout Name"
+            android:paddingHorizontal="12dp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etAdminWorkoutType"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@color/card_background"
+            android:textColor="@color/white"
+            android:textColorHint="@color/text_gray"
+            android:hint="Type (e.g. Strength)"
+            android:paddingHorizontal="12dp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etAdminMuscleGroup"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@color/card_background"
+            android:textColor="@color/white"
+            android:textColorHint="@color/text_gray"
+            android:hint="Muscle Group (e.g. Chest)"
+            android:paddingHorizontal="12dp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etAdminWorkoutDesc"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:background="@color/card_background"
+            android:textColor="@color/white"
+            android:textColorHint="@color/text_gray"
+            android:hint="Steps / Description"
+            android:padding="12dp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etAdminWorkoutImg1"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@color/card_background"
+            android:textColor="@color/white"
+            android:textColorHint="@color/text_gray"
+            android:hint="Image URL 1"
+            android:paddingHorizontal="12dp"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnAddWorkoutAdmin"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Add Workout"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:backgroundTint="@color/neon_green"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Add Food Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add New Food"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etAdminFoodName"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@color/card_background"
+            android:textColor="@color/white"
+            android:textColorHint="@color/text_gray"
+            android:hint="Food Name"
+            android:paddingHorizontal="12dp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etAdminFoodCalories"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@color/card_background"
+            android:textColor="@color/white"
+            android:textColorHint="@color/text_gray"
+            android:hint="Calories (e.g. 250)"
+            android:inputType="number"
+            android:paddingHorizontal="12dp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etAdminFoodProtein"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@color/card_background"
+            android:textColor="@color/white"
+            android:textColorHint="@color/text_gray"
+            android:hint="Protein in grams (e.g. 30)"
+            android:inputType="numberDecimal"
+            android:paddingHorizontal="12dp"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnAddFoodAdmin"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Add Food"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:backgroundTint="@color/neon_green" />
+
+    </LinearLayout>
+</ScrollView>

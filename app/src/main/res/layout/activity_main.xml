@@ -5,85 +5,92 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/dark_background"
     tools:context=".MainActivity">
 
+    <!-- Fragment Container -->
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentContainer"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@id/btnHome"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavLayout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <Button
-        android:id="@+id/btnHome"
+    <!-- Custom Dark Bottom Navigation Bar with 5 Buttons -->
+    <LinearLayout
+        android:id="@+id/bottomNavLayout"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="4dp"
-        android:layout_marginEnd="4dp"
-        android:layout_marginBottom="12dp"
-        android:padding="8dp"
-        android:textSize="11sp"
-        android:text="Home"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/btnWorkout"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <Button
-        android:id="@+id/btnWorkout"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="4dp"
-        android:layout_marginEnd="4dp"
-        android:layout_marginBottom="12dp"
-        android:padding="8dp"
-        android:textSize="11sp"
-        android:text="Workouts"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/btnScanner"
-        app:layout_constraintStart_toEndOf="@+id/btnHome" />
-
-    <Button
-        android:id="@+id/btnScanner"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="4dp"
-        android:layout_marginEnd="4dp"
-        android:layout_marginBottom="4dp"
-        android:padding="14dp"
-        android:textSize="14sp"
-        android:text="Scan"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/btnNutrition"
-        app:layout_constraintStart_toEndOf="@+id/btnWorkout" />
-
-    <Button
-        android:id="@+id/btnNutrition"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="4dp"
-        android:layout_marginEnd="4dp"
-        android:layout_marginBottom="12dp"
-        android:padding="8dp"
-        android:textSize="11sp"
-        android:text="Nutrition"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/btnProfile"
-        app:layout_constraintStart_toEndOf="@+id/btnScanner" />
-
-    <Button
-        android:id="@+id/btnProfile"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="4dp"
-        android:layout_marginEnd="4dp"
-        android:layout_marginBottom="12dp"
-        android:padding="8dp"
-        android:textSize="11sp"
-        android:text="Profile"
+        android:layout_height="65dp"
+        android:orientation="horizontal"
+        android:background="@color/card_background"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="4dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/btnNutrition" />
+        app:layout_constraintStart_toStartOf="parent">
+
+        <Button
+            android:id="@+id/btnHome"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackground"
+            android:text="Home"
+            android:textSize="10sp"
+            android:textColor="@color/neon_green"
+            android:gravity="center"
+            app:backgroundTint="@android:color/transparent" />
+
+        <Button
+            android:id="@+id/btnWorkout"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackground"
+            android:text="Workouts"
+            android:textSize="10sp"
+            android:textColor="@color/white"
+            android:gravity="center"
+            app:backgroundTint="@android:color/transparent" />
+
+        <Button
+            android:id="@+id/btnScanner"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackground"
+            android:text="Scan"
+            android:textSize="10sp"
+            android:textColor="@color/white"
+            android:gravity="center"
+            app:backgroundTint="@android:color/transparent" />
+
+        <Button
+            android:id="@+id/btnNutrition"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackground"
+            android:text="Nutrition"
+            android:textSize="10sp"
+            android:textColor="@color/white"
+            android:gravity="center"
+            app:backgroundTint="@android:color/transparent" />
+
+        <Button
+            android:id="@+id/btnProfile"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackground"
+            android:text="Profile"
+            android:textSize="10sp"
+            android:textColor="@color/white"
+            android:gravity="center"
+            app:backgroundTint="@android:color/transparent" />
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -23,7 +23,7 @@ public class ShowWorkoutsFragment extends Fragment {
     private FIrebaseServices fbs;
     private RecyclerView rvWorkouts;
     private WorkoutAdapter adapter;
-    private List<workout> workoutList;
+    private List<Workout> workoutList;
 
     public ShowWorkoutsFragment() {
         // Required empty public constructor
@@ -49,34 +49,17 @@ public class ShowWorkoutsFragment extends Fragment {
         rvWorkouts.setLayoutManager(new LinearLayoutManager(getContext()));
         workoutList = new ArrayList<>();
 
-        adapter = new WorkoutAdapter(getContext(), workoutList, new WorkoutAdapter.OnWorkoutClickListener() {
-            @Override
-            public void onUpdateClick(workout wrk) {
-                Toast.makeText(getContext(), "Update: " + wrk.getName(), Toast.LENGTH_SHORT).show();
-                EditWorkoutDialog dialog = EditWorkoutDialog.newInstance(wrk);
-                dialog.setOnSavedListener(this::loadWorkouts); // refresh the list after saving
-                dialog.show(getChildFragmentManager(), "edit_workout");
-            }
-
-            @Override
-            public void onDeleteClick(workout wrk) {
-                fbs.getDb().collection("workouts").document(wrk.getId())
-                        .delete()
-                        .addOnSuccessListener(aVoid -> {
-                            if (!isAdded()) return;
-                            Toast.makeText(getContext(), "Workout deleted", Toast.LENGTH_SHORT).show();
-                            workoutList.remove(wrk);
-                            adapter.notifyDataSetChanged();
-                        })
-                        .addOnFailureListener(e -> {
-                            if (!isAdded()) return;
-                            Toast.makeText(getContext(), "Delete failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                        });
-            }
-        });
+        adapter = new WorkoutAdapter(getContext(), workoutList, wrk -> 
+            Toast.makeText(getContext(), "Added to favorites: " + wrk.getName(), Toast.LENGTH_SHORT).show()
+        );
 
         rvWorkouts.setAdapter(adapter);
         loadWorkouts();
+    }
+
+    private void showMessage(String message) {
+        if (!isAdded()) return;
+        Toast.makeText(getContext(), message, Toast.LENGTH_SHORT).show();
     }
 
     private void loadWorkouts() {
@@ -85,7 +68,7 @@ public class ShowWorkoutsFragment extends Fragment {
                     if (!isAdded()) return;
                     workoutList.clear();
                     for (DocumentSnapshot document : result.getDocuments()) {
-                        workout workoutItem = document.toObject(workout.class);
+                        Workout workoutItem = document.toObject(Workout.class);
                         if (workoutItem != null) {
                             workoutItem.setId(document.getId());
                             workoutList.add(workoutItem);

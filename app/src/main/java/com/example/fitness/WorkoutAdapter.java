@@ -19,16 +19,14 @@ import java.util.List;
 public class WorkoutAdapter extends RecyclerView.Adapter<WorkoutAdapter.WorkoutViewHolder> {
 
     public interface OnWorkoutClickListener {
-        void onUpdateClick(workout wrk);
-        void onDeleteClick(workout wrk);
+        void onFavoriteClick(Workout wrk);
     }
 
-
     private final Context context;
-    private final List<workout> workoutList;
+    private final List<Workout> workoutList;
     private final OnWorkoutClickListener listener;
 
-    public WorkoutAdapter(Context context, List<workout> workoutList, OnWorkoutClickListener listener) {
+    public WorkoutAdapter(Context context, List<Workout> workoutList, OnWorkoutClickListener listener) {
         this.context = context;
         this.workoutList = workoutList;
         this.listener = listener;
@@ -43,33 +41,53 @@ public class WorkoutAdapter extends RecyclerView.Adapter<WorkoutAdapter.WorkoutV
 
     @Override
     public void onBindViewHolder(@NonNull WorkoutViewHolder holder, int position) {
-        workout wrk = workoutList.get(position);
+        Workout wrk = workoutList.get(position);
         holder.tvName.setText(wrk.getName());
         holder.tvType.setText(wrk.getType());
 
-        // Glide downloads the image from its URL and shows it
+        // Glide downloads the thumbnail image from its URL and shows it
         Glide.with(holder.itemView.getContext())
                 .load(wrk.getImageUrl())
                 .placeholder(android.R.drawable.ic_menu_gallery)
                 .into(holder.ivItem);
 
-        // Update and Delete button clicks
+        // Favorite button click
         if (listener != null) {
-            holder.btnUpdate.setOnClickListener(v -> listener.onUpdateClick(wrk));
-            holder.btnDelete.setOnClickListener(v -> listener.onDeleteClick(wrk));
+            holder.btnAddFavorite.setOnClickListener(v -> listener.onFavoriteClick(wrk));
         }
 
-        // Click row to show details dialog
+        // Click row to show tutorial images and details dialog
         holder.itemView.setOnClickListener(v -> {
-            AlertDialog.Builder builder = new AlertDialog.Builder(context);
-            builder.setTitle(wrk.getName());
-            builder.setMessage(
+            View dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_workout_details, null);
+            
+            ImageView ivTutorial1 = dialogView.findViewById(R.id.ivTutorial1);
+            ImageView ivTutorial2 = dialogView.findViewById(R.id.ivTutorial2);
+            TextView tvDialogDetails = dialogView.findViewById(R.id.tvDialogDetails);
+
+            // Load Tutorial Image 1
+            Glide.with(context)
+                    .load(wrk.getImageUrl())
+                    .placeholder(android.R.drawable.ic_menu_gallery)
+                    .into(ivTutorial1);
+
+            // Load Tutorial Image 2
+            Glide.with(context)
+                    .load(wrk.getImageUrl2())
+                    .placeholder(android.R.drawable.ic_menu_gallery)
+                    .into(ivTutorial2);
+
+            // Set Details Text
+            String details = "Exercise: " + wrk.getName() + "\n" +
                     "Type: " + wrk.getType() + "\n" +
                     "Muscle Group: " + wrk.getMuscleGroup() + "\n\n" +
-                    "Steps / Description:\n" + wrk.getDescription()
-            );
-            builder.setPositiveButton("Close", (dialog, which) -> dialog.dismiss());
-            builder.show();
+                    "Steps / Tutorial:\n" + wrk.getDescription();
+            tvDialogDetails.setText(details);
+
+            new AlertDialog.Builder(context)
+                    .setTitle(wrk.getName())
+                    .setView(dialogView)
+                    .setPositiveButton("Close", (dialog, which) -> dialog.dismiss())
+                    .show();
         });
     }
 
@@ -82,15 +100,14 @@ public class WorkoutAdapter extends RecyclerView.Adapter<WorkoutAdapter.WorkoutV
     public static class WorkoutViewHolder extends RecyclerView.ViewHolder {
         TextView tvName, tvType;
         ImageView ivItem;
-        Button btnUpdate, btnDelete;
+        Button btnAddFavorite;
 
         public WorkoutViewHolder(@NonNull View itemView) {
             super(itemView);
             tvName = itemView.findViewById(R.id.tvWorkoutName);
             tvType = itemView.findViewById(R.id.tvWorkoutType);
             ivItem = itemView.findViewById(R.id.ivWorkoutItem);
-            btnUpdate = itemView.findViewById(R.id.btnUpdate);
-            btnDelete = itemView.findViewById(R.id.btnDelete);
+            btnAddFavorite = itemView.findViewById(R.id.btnAddFavorite);
         }
     }
 }

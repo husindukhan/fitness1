@@ -1,24 +1,34 @@
 package com.example.fitness;
 
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
+
 public class EditWorkoutDialog extends DialogFragment {
-    // The Show fragment gives us this, so it can refresh the list after we save
+
     public interface OnSavedListener {
         void onSaved();
     }
 
-    private static final String ARG_RESTAURANT = "restaurant";
+    private static final String ARG_WORKOUT = "workout";
 
-    private Restaurant restaurant;
+    private Workout workoutItem;
     private OnSavedListener onSavedListener;
-    private EditText etName, etType, etDescription, etLocation;
+    private EditText etName, etType, etDescription, etMuscleGroup;
 
-    // Use this to create the dialog: it puts the restaurant inside the arguments
-    public static EditRestaurantDialog newInstance(Restaurant restaurant) {
-        EditRestaurantDialog dialog = new EditRestaurantDialog();
+    public static EditWorkoutDialog newInstance(Workout workoutItem) {
+        EditWorkoutDialog dialog = new EditWorkoutDialog();
         Bundle args = new Bundle();
-        args.putSerializable(ARG_RESTAURANT, restaurant);
+        args.putSerializable(ARG_WORKOUT, workoutItem);
         dialog.setArguments(args);
         return dialog;
     }
@@ -31,26 +41,29 @@ public class EditWorkoutDialog extends DialogFragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.dialog_edit_restaurant, container, false);
+        return inflater.inflate(R.layout.dialog_edit_workout, container, false);
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        restaurant = (Restaurant) requireArguments().getSerializable(ARG_RESTAURANT);
+        if (getArguments() != null) {
+            workoutItem = (Workout) getArguments().getSerializable(ARG_WORKOUT);
+        }
 
         etName = view.findViewById(R.id.etName);
         etType = view.findViewById(R.id.etType);
         etDescription = view.findViewById(R.id.etDescription);
-        etLocation = view.findViewById(R.id.etLocation);
+        etMuscleGroup = view.findViewById(R.id.etMuscleGroup);
         Button btnSave = view.findViewById(R.id.btnSave);
         Button btnCancel = view.findViewById(R.id.btnCancel);
 
-        // Fill the fields with the current values
-        etName.setText(restaurant.getName());
-        etType.setText(restaurant.getType());
-        etDescription.setText(restaurant.getDescription());
-        etLocation.setText(restaurant.getLocation());
+        if (workoutItem != null) {
+            etName.setText(workoutItem.getName());
+            etType.setText(workoutItem.getType());
+            etDescription.setText(workoutItem.getDescription());
+            etMuscleGroup.setText(workoutItem.getMuscleGroup());
+        }
 
         btnSave.setOnClickListener(v -> saveChanges());
         btnCancel.setOnClickListener(v -> dismiss());
@@ -59,7 +72,6 @@ public class EditWorkoutDialog extends DialogFragment {
     @Override
     public void onStart() {
         super.onStart();
-        // Make the dialog use the full screen width
         if (getDialog() != null && getDialog().getWindow() != null) {
             getDialog().getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -73,15 +85,16 @@ public class EditWorkoutDialog extends DialogFragment {
             return;
         }
 
-        restaurant.setName(name);
-        restaurant.setType(etType.getText().toString().trim());
-        restaurant.setDescription(etDescription.getText().toString().trim());
-        restaurant.setLocation(etLocation.getText().toString().trim());
+        if (workoutItem == null) return;
 
-        // Overwrite the document that has this restaurant's id
-        FirebaseServices.getInstance().getDb()
-                .collection("restaurants").document(restaurant.getId())
-                .set(restaurant)
+        workoutItem.setName(name);
+        workoutItem.setType(etType.getText().toString().trim());
+        workoutItem.setDescription(etDescription.getText().toString().trim());
+        workoutItem.setMuscleGroup(etMuscleGroup.getText().toString().trim());
+
+        FIrebaseServices.getInstance().getDb()
+                .collection("workouts").document(workoutItem.getId())
+                .set(workoutItem)
                 .addOnSuccessListener(unused -> {
                     if (!isAdded()) return;
                     Toast.makeText(getContext(), "Changes saved", Toast.LENGTH_SHORT).show();
@@ -96,5 +109,4 @@ public class EditWorkoutDialog extends DialogFragment {
                             Toast.LENGTH_LONG).show();
                 });
     }
-
 }
